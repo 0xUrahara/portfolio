@@ -93,8 +93,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function processCommand(cmd) {
         const command = cmd.toLowerCase().trim();
         
-        // Echo the command
-        printLine(`<span class="terminal-prompt">guest@0xurahara:~$</span> ${cmd}`);
+        // Echo the command (safe: built as DOM nodes, never parsed as HTML)
+        printPromptLine(cmd);
         
         if (commands[command]) {
             const cmdObj = commands[command];
@@ -151,24 +151,36 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Clear terminal
     function clearTerminal() {
-        terminalOutput.innerHTML = '';
+        terminalOutput.replaceChildren();
     }
     
     // Print a line to terminal - XSS Protected
     function printLine(text) {
         const line = document.createElement('div');
         line.className = 'terminal-line';
-        
-        // If text contains HTML tags, use innerHTML (for our controlled output)
-        // Otherwise use textContent (for user input)
-        if (text.includes('<') && text.includes('>')) {
-            line.innerHTML = text;
-        } else {
-            line.textContent = text;
-        }
-        
+        line.textContent = text;
+
         terminalOutput.appendChild(line);
-        
+
+        // Auto-scroll to bottom
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+
+    // Echo "guest@0xurahara:~$ <cmd>" built entirely from DOM nodes —
+    // user input is rendered as a text node and can never execute as HTML
+    function printPromptLine(cmd) {
+        const line = document.createElement('div');
+        line.className = 'terminal-line';
+
+        const prompt = document.createElement('span');
+        prompt.className = 'terminal-prompt';
+        prompt.textContent = 'guest@0xurahara:~$';
+
+        line.appendChild(prompt);
+        line.appendChild(document.createTextNode(' ' + cmd));
+
+        terminalOutput.appendChild(line);
+
         // Auto-scroll to bottom
         terminalBody.scrollTop = terminalBody.scrollHeight;
     }
