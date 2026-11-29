@@ -11,15 +11,15 @@ jobs:
     steps:
       # 1. Checkout the repository
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           submodules: true # Fetch Hugo themes
 
       # 2. Setup Hugo
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3, resolved from tag
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.170.1' # pinned — reproducible builds
           extended: true
 
       # 3. Build the site
@@ -28,7 +28,7 @@ jobs:
 
       # 4. Deploy to VPS via rsync
       - name: Deploy to VPS
-        uses: easingthemes/ssh-deploy@v4.1.9
+        uses: easingthemes/ssh-deploy@29425230012617326eaf67330b3a2f058d2a2596 # v4.1.9, resolved from tag
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           ARGS: "-avz --delete"
