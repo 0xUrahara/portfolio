@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warm Ink prototype — 0xurahara.com</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-mark" href="#">0xurahara<span class="site-mark__tag">— security research</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#writeups-section">Research</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#contact-section">About</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- hero: intro left, REAL terminal right -->
+  <section class="hero-grid">
+    <div>
+      <p class="metadata-line" style="margin-top:0"><span style="color:var(--accent)">RPT ARCHIVE</span><span>independent security research</span></p>
+      <h1 style="margin-top:0.75rem">I investigate how web applications fail at their trust boundaries.</h1>
+      <p>Browser behavior, authentication, APIs, and application architecture — mapped to how bugs were actually found, then fixed and disclosed.</p>
+      <p style="display:flex; gap:1rem; margin-top:1.5rem;">
+        <a class="btn" href="#writeups-section">Read research</a>
+        <a class="btn" href="#method">How I work</a>
+      </p>
+    </div>
+    <div class="terminal-container">
+      <div class="terminal-header">
+        <span class="terminal-dot dot-red"></span><span class="terminal-dot dot-yellow"></span><span class="terminal-dot dot-green"></span>
+        <span class="terminal-title">guest@0xurahara:~</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div id="terminal-output" class="terminal-output"></div>
+        <div class="terminal-input-line">
+          <span class="terminal-prompt">guest@0xurahara:~$</span>
+          <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST RESEARCH -->
+  <section id="writeups-section">
+    <div class="section-heading"><span class="section-heading__index">01</span><h2>Latest Research</h2></div>
+
+    <article class="ledger-row">
+      <span class="ledger-row__id">RPT-001</span>
+      <span class="ledger-row__title"><a href="#">DOM XSS in My Own Terminal — Found, Fixed, Disclosed</a></span>
+      <span class="ledger-row__meta"><time>2026-11-30</time><span class="status status--disclosure">self-disclosure</span><span>dom-xss</span></span>
+      <span class="ledger-row__trace">sink tracing → controlled validation → fix <code>becfcf3</code> → disclosure</span>
+    </article>
+
+    <article class="ledger-row">
+      <span class="ledger-row__id">RPT-002</span>
+      <span class="ledger-row__title"><a href="#">Title of next investigation</a></span>
+      <span class="ledger-row__meta"><time>2026-12-01</time><span class="status status--note">research note</span><span>category</span></span>
+      <span class="ledger-row__trace">entry points → trust boundary → impact</span>
+    </article>
+  </section>
+
+  <!-- METHOD -->
+  <section id="method">
+    <div class="section-heading"><span class="section-heading__index">02</span><h2>Method</h2></div>
+    <div class="panel reading">
+      <p class="metadata-line" style="margin-top:0"><span>map → model → test → validate → document</span></p>
+      <p style="color:var(--text)">Each investigation follows the loop below. Observations from testing feed back into the model — it is not a linear pipeline.</p>
+      <pre><code>Target context
+  ↓ Architecture mapping      What components, routes, clients exist?
+  ↓ Entry-point inventory     Where can user data enter?
+  ↓ Trust-boundary analysis   Which component trusts which assertion?
+  ↓ Hypotheses                What invariant could be violated?
+  ↓ Controlled validation     Reproduce it safely, consistently
+  ↓ Impact assessment         What security property is affected?
+  ↺  Evidence & documentation — feed findings back in</code></pre>
+    </div>
+  </section>
+
+  <!-- ABOUT / CONTACT -->
+  <section id="about-section">
+    <div class="section-heading"><span class="section-heading__index">03</span><h2>About</h2></div>
+    <div class="reading">
+      <p>I'm <strong>Mehrdad (0xurahara)</strong>, an independent security researcher focused on web application security, bug bounty hunting, and offensive tooling.</p>
+      <table>
+        <thead><tr><th>Stage</th><th>What I record</th></tr></thead>
+        <tbody>
+          <tr><td>Scope</td><td>Routes, inputs, and state transitions examined</td></tr>
+          <tr><td>Evidence</td><td>Sanitized request/response pairs, minimal PoCs</td></tr>
+          <tr><td>Disclosure</td><td>Status per case; only what can be verified publicly</td></tr>
+        </tbody>
+      </table>
+      <h3>Inline styles test</h3>
+      <p>Keyboard focus: <a href="#">a link</a>, and code like <code>curl -sI https://0xurahara.com</code> plus <mark>marked text</mark> in a sentence.</p>
+    </div>
+  </section>
+
+  <section id="tools-section"></section>
+  <section id="blog-section"></section>
+  <section id="contact-section"></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+    <span>0xurahara.com — research ledger</span>
+    <span>PGP: <a href="#">public-key.asc</a> · <a href="#">twitter</a> · <a href="#">github</a></span>
+  </div>
+</footer>
+
+<script src="../assets/js/terminal.js"></script>
+</body>
+</html>
