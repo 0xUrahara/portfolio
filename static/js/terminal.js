@@ -16,6 +16,10 @@ document.addEventListener('DOMContentLoaded', function() {
             action: showHelp,
             description: 'Show available commands'
         },
+        'whoami': {
+            action: showWhoami,
+            description: 'Who I am and what I do'
+        },
         'about': {
             target: 'about-section',
             description: 'About me and my skills'
@@ -128,6 +132,14 @@ document.addEventListener('DOMContentLoaded', function() {
         printLine('');
     }
     
+    // Show identity - SAFE implementation (textContent only)
+    function showWhoami() {
+        printLine('> Mehrdad (0xurahara) — Independent Security Researcher');
+        printLine('> Web Application Security · Bug Bounty · Offensive Tooling');
+        printLine('> I write about what I find: type "writeups" to read the case studies.');
+        printLine('');
+    }
+
     // Show help - SAFE implementation
     function showHelp() {
         printLine('> Available commands:');
@@ -201,4 +213,9 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(() => {
         printLine('> Welcome to 0xurahara.com');
     }, 1400);
+
+    setTimeout(() => {
+        printLine('> Mehrdad (0xurahara) — Independent Security Researcher');
+        printLine('> Web Application Security · Bug Bounty · Offensive Tooling');
+    }, 1700);
 });

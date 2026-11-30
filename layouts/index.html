@@ -24,17 +24,17 @@
   <section id="about-section" class="content-card">
     <h2 class="card-title">> About Me</h2>
     <p>
-      I'm <strong> Mehrdad (0xurahara)</strong>, a full-stack blockchain developer moving deliberately into application security. Three years building decentralized applications — DEXs, NFT marketplaces — and REST APIs taught me how these systems are supposed to work. Now I'm learning how they actually fail.
+      I'm <strong>Mehrdad (0xurahara)</strong>, an independent security researcher focused on web application security, bug bounty hunting, and offensive tooling.
     </p>
     <p>
-     My path runs from web application security into Web3-specific vulnerability classes, then toward deeper vulnerability research — with browser or IoT security as the long-term target. I run my own VPS infrastructure (WireGuard, VLESS, self-hosted Interactsh for OOB testing) and build a lean recon/attack toolkit. I also write my own offensive tooling from scratch when the job calls for it — most recently a Go implementation of the HTTP/2 single-packet attack
+      My foundation is three years of full-stack engineering — decentralized applications (DEXs, NFT marketplaces) and REST APIs. Building these systems taught me how they're supposed to work; my research is about how they actually fail.
     </p>
     <p>
-      I document everything and disclose responsibly.
+      Today I hunt web application vulnerabilities, dig into Web3-specific bug classes, and write my own offensive tooling when existing solutions fall short — most recently a Go implementation of the HTTP/2 single-packet attack. I run my own test infrastructure (self-hosted Interactsh for OOB testing, a lean recon toolkit, my own VPS) and document what I find through writeups and responsible disclosure.
     </p>
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">Development Exp</div>
+        <div class="stat-label">Software Engineering</div>
         <div class="stat-value">3+ Years</div>
       </div>
       <div class="stat-card">
@@ -47,23 +47,27 @@
       </div>
     </div>
     
-    <h3 class="section-header">Core Stack</h3>
+    <h3 class="section-header">Security Testing</h3>
     <div class="tech-stack">
-      <span class="tech-tag">Solidity</span>
-      <span class="tech-tag">Golang</span>
-      <span class="tech-tag">JavaScript/React</span>
-      <span class="tech-tag">Hardhat</span>
-      <span class="tech-tag">Python</span>
-      <span class="tech-tag">Docker</span>
       <span class="tech-tag">Burp Suite</span>
       <span class="tech-tag">Nuclei</span>
+      <span class="tech-tag">Interactsh</span>
+    </div>
+    <h3 class="section-header">Engineering</h3>
+    <div class="tech-stack">
+      <span class="tech-tag">Golang</span>
+      <span class="tech-tag">JavaScript/React</span>
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">Solidity</span>
+      <span class="tech-tag">Hardhat</span>
+      <span class="tech-tag">Docker</span>
     </div>
   </section>
 
   <!-- Writeups Section -->
   <section id="writeups-section" class="content-card">
-    <h2 class="card-title">> Bug Bounty Writeups</h2>
-    <p>Real vulnerabilities discovered and responsibly disclosed:</p>
+    <h2 class="card-title">> Writeups & Case Studies</h2>
+    <p>Findings I can talk about publicly:</p>
     
     {{ range first 3 (where (where .Site.RegularPages "Section" "writeups") "Draft" false) }}
     <div class="content-card" style="margin-top: 1rem;">
