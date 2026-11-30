@@ -167,7 +167,8 @@
 
 </div>
 
-<!-- Load Terminal Script -->
-<script src="/js/terminal.js"></script>
+<!-- Load Terminal Script (fingerprinted: content-hashed URL + SRI, CDN staleness impossible) -->
+{{ $terminal := resources.Get "js/terminal.js" | fingerprint }}
+<script src="{{ $terminal.RelPermalink }}" integrity="{{ $terminal.Data.Integrity }}"></script>
 
 {{ end }}
