@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ if .Data.Terms }}
+  <!-- taxonomy terms list -->
+  <h1>{{ .Title }}</h1>
+  <div class="ledger-list">
+    {{ range .Data.Terms.ByCount }}
+      <article class="ledger-row">
+        <span class="ledger-row__id">{{ .Count }}</span>
+        <span class="ledger-row__title"><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}</a></span>
+      </article>
+    {{ end }}
+  </div>
+{{ else }}
+  <!-- generic section list -->
+  <div class="section-heading"><h1>{{ .Title }}</h1></div>
+  {{ with .Content }}<div class="reading">{{ . }}</div>{{ end }}
+  <div class="ledger-list">
+    {{ range .Pages }}
+      {{ if not .Draft }}
+      <article class="ledger-row">
+        <span class="ledger-row__id">{{ with .Params.case_id }}{{ . }}{{ else }}{{ dateFormat "2006-01-02" .Date }}{{ end }}</span>
+        <span class="ledger-row__title"><a href="{{ .Permalink }}">{{ .Title }}</a></span>
+        <span class="ledger-row__meta">
+          {{ if .IsPage }}<span>{{ .ReadingTime }} min read</span>{{ end }}
+          {{ with .Params.tags }}{{ range first 2 . }}<span>#{{ . }}</span>{{ end }}{{ end }}
+        </span>
+        <span class="ledger-row__trace">{{ .Summary | truncate 90 "" }}</span>
+      </article>
+      {{ end }}
+    {{ end }}
+  </div>
+{{ end }}
+{{ end }}

@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article class="reading">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="metadata-line">
+      {{ with .Params.case_id }}<span class="ledger-row__id ledger-row__id--lg">{{ . }}</span>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ if .IsPage }}<span>{{ .ReadingTime }} min read</span>{{ end }}
+      {{ with .Params.case_status }}<span class="status status--disclosure">{{ . }}</span>{{ end }}
+      {{ with .Params.tags }}{{ range . }}<a href="{{ (printf "tags/%s/" (urlize .)) | relURL }}">#{{ . }}</a>{{ end }}{{ end }}
+    </p>
+    {{ with .Params.github }}
+      <p><a class="btn" href="{{ . }}" rel="noopener noreferrer">GitHub repo ↗</a></p>
+    {{ end }}
+  </header>
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

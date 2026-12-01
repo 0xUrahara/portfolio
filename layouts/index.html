@@ -1,173 +1,124 @@
 {{ define "main" }}
-<div class="container">
-  
-  <!-- Hero Section with Interactive Terminal -->
-  <section id="hero-section">
-    <div class="terminal-container">
-      <div class="terminal-header">
-        <div class="terminal-dot dot-red"></div>
-        <div class="terminal-dot dot-yellow"></div>
-        <div class="terminal-dot dot-green"></div>
-        <div class="terminal-title">guest@0xurahara:~</div>
-      </div>
-      <div class="terminal-body" id="terminal-body">
-        <div id="terminal-output" class="terminal-output"></div>
-        <div class="terminal-input-line">
-          <span class="terminal-prompt">guest@0xurahara:~$</span>
-          <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false">
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- About Section -->
-  <section id="about-section" class="content-card">
-    <h2 class="card-title">> About Me</h2>
-    <p>
-      I'm <strong>Mehrdad (0xurahara)</strong>, an independent security researcher focused on web application security, bug bounty hunting, and offensive tooling.
+<!-- Hero: intro + the real interactive terminal (RPT-001's subject) -->
+<section class="hero-grid">
+  <div>
+    <p class="metadata-line"><span class="metadata-line__tag">RPT ARCHIVE</span><span>independent security research</span></p>
+    <h1>I investigate how web applications fail at their trust boundaries.</h1>
+    <p>Browser behavior, authentication, APIs, and application architecture — mapped to how bugs were actually found, then fixed and disclosed.</p>
+    <p class="btn-row">
+      <a class="btn" href="/writeups/">Read research</a>
+      <a class="btn" href="#about-section">How I work</a>
     </p>
-    <p>
-      My foundation is three years of full-stack engineering — decentralized applications (DEXs, NFT marketplaces) and REST APIs. Building these systems taught me how they're supposed to work; my research is about how they actually fail.
+  </div>
+  <div class="terminal-container">
+    <div class="terminal-header">
+      <span class="terminal-dot dot-red"></span>
+      <span class="terminal-dot dot-yellow"></span>
+      <span class="terminal-dot dot-green"></span>
+      <span class="terminal-title">guest@0xurahara:~</span>
+    </div>
+    <div class="terminal-body" id="terminal-body">
+      <div id="terminal-output" class="terminal-output"></div>
+      <div class="terminal-input-line">
+        <span class="terminal-prompt">guest@0xurahara:~$</span>
+        <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest Research -->
+<section id="writeups-section">
+  <div class="section-heading"><span class="section-heading__index">01</span><h2>Latest Research</h2></div>
+  {{ range first 3 (where (where .Site.RegularPages "Section" "writeups") "Draft" false) }}
+    <article class="ledger-row">
+      <span class="ledger-row__id">{{ with .Params.case_id }}{{ . }}{{ else }}—{{ end }}</span>
+      <span class="ledger-row__title"><a href="{{ .Permalink }}">{{ .Title }}</a></span>
+      <span class="ledger-row__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{ with .Params.case_status }}<span class="status status--disclosure">{{ . }}</span>{{ end }}
+        {{ with .Params.tags }}{{ range first 2 . }}<span>#{{ . }}</span>{{ end }}{{ end }}
+      </span>
+      <span class="ledger-row__trace">{{ with .Params.methodology }}{{ delimit . " → " }}{{ else }}{{ .Summary | truncate 70 "" }}{{ end }}</span>
+    </article>
+  {{ end }}
+  <p class="ledger-more"><a class="btn" href="/writeups/">View all research →</a></p>
+</section>
+
+<!-- Blog -->
+<section id="blog-section">
+  <div class="section-heading"><span class="section-heading__index">02</span><h2>Security Blog</h2></div>
+  {{ range first 3 (where (where .Site.RegularPages "Section" "blog") "Draft" false) }}
+    <article class="ledger-row">
+      <span class="ledger-row__id">{{ dateFormat "2006-01-02" .Date }}</span>
+      <span class="ledger-row__title"><a href="{{ .Permalink }}">{{ .Title }}</a></span>
+      <span class="ledger-row__meta"><span>{{ .ReadingTime }} min read</span>{{ with .Params.tags }}{{ range first 2 . }}<span>#{{ . }}</span>{{ end }}{{ end }}</span>
+      <span class="ledger-row__trace">{{ .Summary | truncate 70 "" }}</span>
+    </article>
+  {{ end }}
+  <p class="ledger-more"><a class="btn" href="/blog/">All articles →</a></p>
+</section>
+
+<!-- Tools -->
+<section id="tools-section">
+  <div class="section-heading"><span class="section-heading__index">03</span><h2>Custom Tools &amp; Scripts</h2></div>
+  {{ range first 3 (where (where .Site.RegularPages "Section" "tools") "Draft" false) }}
+    <article class="ledger-row">
+      <span class="ledger-row__id">{{ dateFormat "2006-01-02" .Date }}</span>
+      <span class="ledger-row__title"><a href="{{ .Permalink }}">{{ .Title }}</a></span>
+      <span class="ledger-row__meta">
+        {{ with .Params.tags }}{{ range first 2 . }}<span>#{{ . }}</span>{{ end }}{{ end }}
+        {{ with .Params.github }}<a href="{{ . }}" rel="noopener noreferrer">github repo ↗</a>{{ end }}
+      </span>
+      <span class="ledger-row__trace">{{ .Summary | truncate 70 "" }}</span>
+    </article>
+  {{ end }}
+  <p class="ledger-more"><a class="btn" href="/tools/">All tools →</a></p>
+</section>
+
+<!-- About -->
+<section id="about-section">
+  <div class="section-heading"><span class="section-heading__index">04</span><h2>About</h2></div>
+  <div class="panel reading">
+    <p>I'm <strong>Mehrdad (0xurahara)</strong>, an independent security researcher focused on web application security, bug bounty hunting, and offensive tooling.</p>
+    <p>My foundation is three years of full-stack engineering — decentralized applications (DEXs, NFT marketplaces) and REST APIs. Building these systems taught me how they're supposed to work; my research is about how they actually fail.</p>
+    <p>Today I hunt web application vulnerabilities, dig into Web3-specific bug classes, and write my own offensive tooling when existing solutions fall short — most recently a Go implementation of the HTTP/2 single-packet attack. I run my own test infrastructure (self-hosted Interactsh for OOB testing, a lean recon toolkit, my own VPS) and document what I find through writeups and responsible disclosure.</p>
+    <h3>Security Testing</h3>
+    <p class="metadata-line">Burp Suite · Nuclei · Interactsh</p>
+    <h3>Engineering</h3>
+    <p class="metadata-line">Golang · JavaScript/React · Python · Solidity · Hardhat · Docker</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact-section">
+  <div class="section-heading"><span class="section-heading__index">05</span><h2>Contact &amp; Secure Comms</h2></div>
+  <div class="panel reading">
+    <p>Prefer encrypted communication for vulnerability reports. Response time: 24–48h.</p>
+    <p><strong>Email:</strong> <a href="mailto:0xurahara01@gmail.com">0xurahara01@gmail.com</a></p>
+    <p><strong>PGP Fingerprint:</strong></p>
+    <pre class="pre-break"><code>234C 1BE0 012D 804E F4A7  930A 77B3 9E1E 68A0 0601</code></pre>
+    <p class="btn-row">
+      <a href="/public-key.asc" class="btn">Download public key (.asc)</a>
+      <a href="https://keys.openpgp.org/" class="btn" rel="noopener noreferrer">keys.openpgp.org ↗</a>
     </p>
-    <p>
-      Today I hunt web application vulnerabilities, dig into Web3-specific bug classes, and write my own offensive tooling when existing solutions fall short — most recently a Go implementation of the HTTP/2 single-packet attack. I run my own test infrastructure (self-hosted Interactsh for OOB testing, a lean recon toolkit, my own VPS) and document what I find through writeups and responsible disclosure.
+    <h3>Bug Bounty Platforms</h3>
+    <p class="metadata-line">
+      <a href="https://hackerone.com/" rel="noopener noreferrer">HackerOne</a> ·
+      <a href="https://bugcrowd.com/" rel="noopener noreferrer">Bugcrowd</a> ·
+      <a href="https://yeswehack.com/" rel="noopener noreferrer">YesWeHack</a>
     </p>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Software Engineering</div>
-        <div class="stat-value">3+ Years</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Current Focus</div>
-        <div class="stat-value">AppSec & Web3</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Methodology</div>
-        <div class="stat-value">Build & Break</div>
-      </div>
-    </div>
-    
-    <h3 class="section-header">Security Testing</h3>
-    <div class="tech-stack">
-      <span class="tech-tag">Burp Suite</span>
-      <span class="tech-tag">Nuclei</span>
-      <span class="tech-tag">Interactsh</span>
-    </div>
-    <h3 class="section-header">Engineering</h3>
-    <div class="tech-stack">
-      <span class="tech-tag">Golang</span>
-      <span class="tech-tag">JavaScript/React</span>
-      <span class="tech-tag">Python</span>
-      <span class="tech-tag">Solidity</span>
-      <span class="tech-tag">Hardhat</span>
-      <span class="tech-tag">Docker</span>
-    </div>
-  </section>
+    <h3>Social</h3>
+    <p class="metadata-line">
+      <a href="https://github.com/0xUrahara" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://twitter.com/0xuraharaSR" rel="noopener noreferrer">Twitter/X</a> ·
+      <a href="https://linkedin.com/" rel="noopener noreferrer">LinkedIn</a>
+    </p>
+  </div>
+</section>
 
-  <!-- Writeups Section -->
-  <section id="writeups-section" class="content-card">
-    <h2 class="card-title">> Writeups & Case Studies</h2>
-    <p>Findings I can talk about publicly:</p>
-    
-    {{ range first 3 (where (where .Site.RegularPages "Section" "writeups") "Draft" false) }}
-    <div class="content-card" style="margin-top: 1rem;">
-      <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
-      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">
-        📅 {{ .Date.Format "2006-01-02" }}
-      </p>
-      <p>{{ .Summary | truncate 40 "..." }}</p>
-      <a href="{{ .Permalink }}" class="btn">Read Full Report &rarr;</a>
-    </div>
-    {{ end }}
-
-    <div style="margin-top: 1.5rem; text-align: right;">
-      <a href="/writeups/" class="btn">View All Writeups &rarr;</a>
-    </div>
-  </section>
-
-  <!-- Tools Section -->
-  <section id="tools-section" class="content-card">
-    <h2 class="card-title">> Custom Tools & Scripts</h2>
-    <p>Open-source tools I've built for bug bounty hunting:</p>
-    
-    {{ range first 3 (where (where .Site.RegularPages "Section" "tools") "Draft" false) }}
-    <div class="content-card" style="margin-top: 1rem;">
-      <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
-      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">
-        📅 {{ .Date.Format "2006-01-02" }}
-        {{ if .Params.tags }} | {{ range .Params.tags }}<span style="color: var(--accent);">#{{ . }}</span> {{ end }}{{ end }}
-      </p>
-      <p>{{ .Summary | truncate 30 "..." }}</p>
-      <a href="{{ .Permalink }}" class="btn">View Details</a>
-      {{ if .Params.github }}
-        <a href="{{ .Params.github }}" class="btn" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-      {{ end }}
-    </div>
-    {{ end }}
-
-    <div style="margin-top: 1.5rem; text-align: right;">
-      <a href="/tools/" class="btn">View All Tools &rarr;</a>
-    </div>
-  </section>
-
-  <!-- Blog Section -->
-  <section id="blog-section" class="content-card">
-    <h2 class="card-title">> Security Blog & Tutorials</h2>
-    <p>Guides, how-tos, and security research:</p>
-    
-    {{ range first 3 (where (where .Site.RegularPages "Section" "blog") "Draft" false) }}
-    <div class="content-card" style="margin-top: 1rem;">
-      <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
-      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">
-        📅 {{ .Date.Format "2006-01-02" }} | ⏱️ {{ .ReadingTime }} min read
-      </p>
-      <p>{{ .Summary | truncate 30 "..." }}</p>
-      <a href="{{ .Permalink }}" class="btn" style="margin-top: 0.5rem;">Read Article &rarr;</a>
-    </div>
-    {{ end }}
-
-    <div style="margin-top: 1.5rem; text-align: right;">
-      <a href="/blog/" class="btn">View All Articles &rarr;</a>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact-section" class="content-card">
-    <h2 class="card-title">> Contact & Secure Comms</h2>
-    <p>Prefer encrypted communication for vulnerability reports. Response time: 24-48h.</p>
-    
-    <div style="margin: 1.5rem 0;">
-      <p><strong>Email:</strong> <a href="mailto:0xurahara01@gmail.com">0xurahara01@gmail.com</a></p>
-      
-      <p><strong>PGP Fingerprint:</strong></p>
-      <code style="background: var(--bg-tertiary); padding: 0.5rem; border-radius: 4px; display: block; word-break: break-all; color: var(--accent); font-size: 0.9rem;">
-        234C 1BE0 012D 804E F4A7  930A 77B3 9E1E 68A0 0601
-      </code>
-      
-      <p style="margin-top: 1rem;">
-        <a href="/public-key.asc" class="btn" download>Download Public Key (.asc)</a>
-        <a href="https://keys.openpgp.org/" class="btn" target="_blank" rel="noopener noreferrer">View on keys.openpgp.org</a>
-      </p>
-    </div>
-    
-    <h3 class="section-header">Bug Bounty Platforms</h3>
-    <div class="tech-stack">
-      <a href="https://hackerone.com/" class="tech-tag" target="_blank" rel="noopener noreferrer">HackerOne</a>
-      <a href="https://bugcrowd.com/" class="tech-tag" target="_blank" rel="noopener noreferrer">Bugcrowd</a>
-      <a href="https://yeswehack.com/" class="tech-tag" target="_blank" rel="noopener noreferrer">YesWeHack</a>
-    </div>
-    
-    <h3 class="section-header">Social</h3>
-    <div class="tech-stack">
-      <a href="https://github.com/0xUrahara" class="tech-tag" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://twitter.com/0xuraharaSR" class="tech-tag" target="_blank" rel="noopener noreferrer">Twitter/X</a>
-      <a href="https://linkedin.com/" class="tech-tag" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    </div>
-  </section>
-
-</div>
-
-<!-- Load Terminal Script (fingerprinted: content-hashed URL + SRI, CDN staleness impossible) -->
+<!-- Terminal script: fingerprinted + SRI (unchanged pipeline) -->
 {{ $terminal := resources.Get "js/terminal.js" | fingerprint }}
 <script src="{{ $terminal.RelPermalink }}" integrity="{{ $terminal.Data.Integrity }}"></script>
 

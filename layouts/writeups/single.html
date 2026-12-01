@@ -1,33 +1,31 @@
 {{ define "main" }}
-<div class="container">
-  <article class="content-card">
-    <header>
-      <h1 class="card-title" style="color: var(--accent);">{{ .Title }}</h1>
-      <p style="color: var(--text-secondary); font-size: 0.9rem;">
-        📅 {{ .Date.Format "2006-01-02" }}
-        {{ if .Params.tags }} | Tags: {{ range .Params.tags }}<span style="color: var(--accent);">#{{ . }}</span> {{ end }}{{ end }}
-      </p>
-      
-      {{ if .Params.github }}
-      <div style="margin: 1.5rem 0;">
-        <a href="{{ .Params.github }}" class="btn" target="_blank" rel="noopener noreferrer">
-          🐙 View on GitHub
-        </a>
-      </div>
-      {{ end }}
-    </header>
-    
-    <div class="content" style="margin-top: 2rem;">
-      {{ .Content }}
-    </div>
-    
-    {{ if .Params.github }}
-    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
-      <a href="{{ .Params.github }}" class="btn" target="_blank" rel="noopener noreferrer">
-        🐙 Star this project on GitHub
-      </a>
-    </footer>
+<article class="reading">
+  <header>
+    <p class="metadata-line">
+      {{ with .Params.case_id }}<span class="ledger-row__id ledger-row__id--lg">{{ . }}</span>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ with .Params.category }}<span>{{ . }}</span>{{ end }}
+      {{ with .Params.case_status }}<span class="status status--{{ if in . "disclosure" }}disclosure{{ else }}note{{ end }}">{{ . }}</span>{{ end }}
+    </p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.methodology }}
+      <p class="metadata-line"><span class="metadata-line__label">methodology:</span> {{ delimit . " → " }}</p>
     {{ end }}
-  </article>
-</div>
+    {{ with .Params.tags }}
+      <p class="metadata-line">{{ range . }}<a href="{{ (printf "tags/%s/" (urlize .)) | relURL }}">#{{ . }}</a>{{ end }}</p>
+    {{ end }}
+  </header>
+
+  {{ with .Params.github }}
+    <p><a class="btn" href="{{ . }}" rel="noopener noreferrer">View fix on GitHub ↗</a></p>
+  {{ end }}
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  <footer class="case-footer">
+    <p class="metadata-line"><span>part of the research ledger →</span> <a href="/writeups/">RPT index</a></p>
+  </footer>
+</article>
 {{ end }}

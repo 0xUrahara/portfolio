@@ -1,26 +1,22 @@
 {{ define "main" }}
-<div class="container">
-  <section class="content-card">
-    <h1 class="card-title">> {{ .Title }}</h1>
-    
-    {{ range .Pages }}
-      {{ if not .Draft }}
-      <div class="content-card" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
-        <h2><a href="{{ .Permalink }}" style="color: var(--accent);">{{ .Title }}</a></h2>
-        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">
-          📅 {{ .Date.Format "2006-01-02" }}
-          {{ if .Params.tags }} | Tags: {{ range .Params.tags }}<span style="color: var(--accent);">#{{ . }}</span> {{ end }}{{ end }}
-        </p>
-        
-        <!-- Force short summary: 30 words max -->
-        <p style="margin: 1rem 0; line-height: 1.6;">
-          {{ .Summary | truncate 30 "..." }}
-        </p>
-        
-        <a href="{{ .Permalink }}" class="btn">Read Full Details &rarr;</a>
-      </div>
-      {{ end }}
+<div class="section-heading"><h1>Research Ledger</h1></div>
+<p class="reading">Public investigations, their methodology traces, and disclosure status. Case IDs are stable: <code>RPT-001</code> onward.</p>
+{{ with .Content }}<div class="reading">{{ . }}</div>{{ end }}
+<div class="ledger-list">
+  {{ range .Pages }}
+    {{ if not .Draft }}
+    <article class="ledger-row">
+      <span class="ledger-row__id">{{ with .Params.case_id }}{{ . }}{{ else }}—{{ end }}</span>
+      <span class="ledger-row__title"><a href="{{ .Permalink }}">{{ .Title }}</a></span>
+      <span class="ledger-row__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{ with .Params.category }}<span>{{ . }}</span>{{ end }}
+        {{ with .Params.case_status }}<span class="status status--{{ if in . "disclosure" }}disclosure{{ else }}note{{ end }}">{{ . }}</span>{{ end }}
+        {{ with .Params.tags }}{{ range first 3 . }}<span>#{{ . }}</span>{{ end }}{{ end }}
+      </span>
+      <span class="ledger-row__trace">{{ with .Params.methodology }}{{ delimit . " → " }}{{ else }}{{ .Summary | truncate 90 "" }}{{ end }}</span>
+    </article>
     {{ end }}
-  </section>
+  {{ end }}
 </div>
 {{ end }}

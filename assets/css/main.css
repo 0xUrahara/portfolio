@@ -135,7 +135,10 @@ blockquote {
   color: var(--text-muted);
 }
 
-/* code — short snippets are mono; long paragraphs never are */
+/* code — short snippets are mono; long paragraphs never are.
+ * .chroma bg: syntax.css is concatenated first; this later rule wins on equal specificity. */
+.chroma { background-color: var(--code-bg); }
+
 code, kbd, samp {
   font-family: var(--mono-var);
   font-variation-settings: "MONO" 1;
@@ -355,6 +358,30 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
   transition: border-color 120ms ease;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent-hover); }
+
+.section-heading h1 { margin: 0; }
+.ledger-more { margin-top: var(--s-3); text-align: right; }
+.site-footer__row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3); }
+
+/* utilities */
+.btn-row {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-top: var(--s-4);
+}
+.pre-break { word-break: break-all; }
+.metadata-line__tag { color: var(--accent); }
+.metadata-line__label { color: var(--text); }
+.ledger-row__id--lg { font-size: 1rem; }
+.hero-grid h1 { margin-top: 0.75rem; }
+
+/* case footer — bottom banner of a research entry */
+.case-footer {
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+}
 
 /* footer */
 .site-footer {

@@ -1,0 +1,18 @@
+{{ $current := "/" }}
+{{ if not .IsHome }}{{ $current = printf "/%s/" .Section }}{{ end }}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-mark" href="{{ .Site.BaseURL }}">0xurahara<span class="site-mark__tag">— security research</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {{ range .Site.Menus.main }}
+          {{ $url := .URL }}
+          {{ $href := .URL }}{{ if not (strings.HasSuffix $href "/") }}{{ if not (strings.Contains $href "#") }}{{ $href = printf "%s/" $href }}{{ end }}{{ end }}
+          <li>
+            <a href="{{ .URL }}"{{ if eq ($href | strings.TrimSuffix "/") ($current | strings.TrimSuffix "/") }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+  </div>
+</header>
