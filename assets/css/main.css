@@ -337,13 +337,16 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .status--disclosure     { color: var(--accent-hover); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .status--note           { color: var(--text-muted); }
 
-/* flat panel — thin border, no nested cards */
+/* flat panel — thin border, no nested cards; full container width so it
+ * aligns with ledger sections; paragraphs stay readable-width inside */
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--s-4);
 }
+.panel p { max-width: 68ch; }
+.panel pre { max-width: 100%; }
 
 /* buttons — reserved for actual actions */
 .btn {

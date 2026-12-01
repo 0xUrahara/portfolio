@@ -7,8 +7,8 @@
     <h1>I investigate how web applications fail at their trust boundaries.</h1>
     <p>Browser behavior, authentication, APIs, and application architecture — mapped to how bugs were actually found, then fixed and disclosed.</p>
     <p class="btn-row">
-      <a class="btn" href="/writeups/">Read research</a>
-      <a class="btn" href="#about-section">How I work</a>
+      <a class="btn" href="#writeups-section">Read research</a>
+      <a class="btn" href="#about-section">About me</a>
     </p>
   </div>
   <div class="terminal-container">
@@ -28,9 +28,23 @@
   </div>
 </section>
 
+<!-- About -->
+<section id="about-section">
+  <div class="section-heading"><span class="section-heading__index">01</span><h2>About</h2></div>
+  <div class="panel">
+    <p>I'm <strong>Mehrdad (0xurahara)</strong>, an independent security researcher focused on web application security, bug bounty hunting, and offensive tooling.</p>
+    <p>My foundation is three years of full-stack engineering — decentralized applications (DEXs, NFT marketplaces) and REST APIs. Building these systems taught me how they're supposed to work; my research is about how they actually fail.</p>
+    <p>Today I hunt web application vulnerabilities, dig into Web3-specific bug classes, and write my own offensive tooling when existing solutions fall short — most recently a Go implementation of the HTTP/2 single-packet attack. I run my own test infrastructure (self-hosted Interactsh for OOB testing, a lean recon toolkit, my own VPS) and document what I find through writeups and responsible disclosure.</p>
+    <h3>Security Testing</h3>
+    <p class="metadata-line">Burp Suite · Nuclei · Interactsh</p>
+    <h3>Engineering</h3>
+    <p class="metadata-line">Golang · JavaScript/React · Python · Solidity · Hardhat · Docker</p>
+  </div>
+</section>
+
 <!-- Latest Research -->
 <section id="writeups-section">
-  <div class="section-heading"><span class="section-heading__index">01</span><h2>Latest Research</h2></div>
+  <div class="section-heading"><span class="section-heading__index">02</span><h2>Latest Research</h2></div>
   {{ range first 3 (where (where .Site.RegularPages "Section" "writeups") "Draft" false) }}
     <article class="ledger-row">
       <span class="ledger-row__id">{{ with .Params.case_id }}{{ . }}{{ else }}—{{ end }}</span>
@@ -48,7 +62,7 @@
 
 <!-- Blog -->
 <section id="blog-section">
-  <div class="section-heading"><span class="section-heading__index">02</span><h2>Security Blog</h2></div>
+  <div class="section-heading"><span class="section-heading__index">03</span><h2>Security Blog</h2></div>
   {{ range first 3 (where (where .Site.RegularPages "Section" "blog") "Draft" false) }}
     <article class="ledger-row">
       <span class="ledger-row__id">{{ dateFormat "2006-01-02" .Date }}</span>
@@ -62,7 +76,7 @@
 
 <!-- Tools -->
 <section id="tools-section">
-  <div class="section-heading"><span class="section-heading__index">03</span><h2>Custom Tools &amp; Scripts</h2></div>
+  <div class="section-heading"><span class="section-heading__index">04</span><h2>Custom Tools &amp; Scripts</h2></div>
   {{ range first 3 (where (where .Site.RegularPages "Section" "tools") "Draft" false) }}
     <article class="ledger-row">
       <span class="ledger-row__id">{{ dateFormat "2006-01-02" .Date }}</span>
@@ -77,24 +91,10 @@
   <p class="ledger-more"><a class="btn" href="/tools/">All tools →</a></p>
 </section>
 
-<!-- About -->
-<section id="about-section">
-  <div class="section-heading"><span class="section-heading__index">04</span><h2>About</h2></div>
-  <div class="panel reading">
-    <p>I'm <strong>Mehrdad (0xurahara)</strong>, an independent security researcher focused on web application security, bug bounty hunting, and offensive tooling.</p>
-    <p>My foundation is three years of full-stack engineering — decentralized applications (DEXs, NFT marketplaces) and REST APIs. Building these systems taught me how they're supposed to work; my research is about how they actually fail.</p>
-    <p>Today I hunt web application vulnerabilities, dig into Web3-specific bug classes, and write my own offensive tooling when existing solutions fall short — most recently a Go implementation of the HTTP/2 single-packet attack. I run my own test infrastructure (self-hosted Interactsh for OOB testing, a lean recon toolkit, my own VPS) and document what I find through writeups and responsible disclosure.</p>
-    <h3>Security Testing</h3>
-    <p class="metadata-line">Burp Suite · Nuclei · Interactsh</p>
-    <h3>Engineering</h3>
-    <p class="metadata-line">Golang · JavaScript/React · Python · Solidity · Hardhat · Docker</p>
-  </div>
-</section>
-
 <!-- Contact -->
 <section id="contact-section">
   <div class="section-heading"><span class="section-heading__index">05</span><h2>Contact &amp; Secure Comms</h2></div>
-  <div class="panel reading">
+  <div class="panel">
     <p>Prefer encrypted communication for vulnerability reports. Response time: 24–48h.</p>
     <p><strong>Email:</strong> <a href="mailto:0xurahara01@gmail.com">0xurahara01@gmail.com</a></p>
     <p><strong>PGP Fingerprint:</strong></p>
