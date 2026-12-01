@@ -2,6 +2,14 @@
 title: "DOM XSS in My Own Terminal — Found, Fixed, Disclosed"
 date: 2026-11-30
 draft: false
+case_id: "RPT-001"
+category: "dom-xss"
+case_status: "self-disclosure"
+methodology:
+  - "architecture mapping"
+  - "DOM sink tracing"
+  - "controlled validation"
+description: "How a DOM-based XSS in this site's own interactive terminal was found, why the original guard was part of the problem, and how the sink was removed entirely (fixed in commit becfcf3)."
 tags: ["xss", "dom", "javascript", "case-study"]
 github: "https://github.com/0xUrahara/portfolio/commit/becfcf39c505a17d9df90103234c27777930445e"
 ---

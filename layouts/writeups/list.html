@@ -1,6 +1,5 @@
 {{ define "main" }}
-<div class="section-heading"><h1>Research Ledger</h1></div>
-<p class="reading">Public investigations, their methodology traces, and disclosure status. Case IDs are stable: <code>RPT-001</code> onward.</p>
+<div class="section-heading"><h1>{{ .Title }}</h1></div>
 {{ with .Content }}<div class="reading">{{ . }}</div>{{ end }}
 <div class="ledger-list">
   {{ range .Pages }}
