@@ -1,12 +1,12 @@
 ---
 title: "myDex - Decentralized Exchange"
 date: 2026-08-07
-draft: flase
+draft: false
 tags:
-  - "Solidity"
-  - "React"
-  - "Web3"
-  - "DeFi"
+  - "solidity"
+  - "react"
+  - "web3"
+  - "defi"
 github: "https://github.com/0xUrahara/myDex"
 ---
 

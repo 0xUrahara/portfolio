@@ -6,7 +6,7 @@
     {{ range .Data.Terms.ByCount }}
       <article class="ledger-row">
         <span class="ledger-row__id">{{ .Count }}</span>
-        <span class="ledger-row__title"><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}</a></span>
+        <span class="ledger-row__title"><a href="{{ .Page.RelPermalink }}">#{{ lower .Page.Title }}</a></span>
       </article>
     {{ end }}
   </div>
